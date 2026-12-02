@@ -1,0 +1,227 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ════════════════════════════════════════════════════════════════
+   BALITECH Official Design Tokens
+   ════════════════════════════════════════════════════════════════ */
+@theme {
+  /* Brand Orange */
+  --color-brand-orange:        #F28C00;
+  --color-brand-orange-hi:     #FFAA22;
+  --color-brand-orange-sec:    #E97800;
+
+  /* Navy */
+  --color-navy-primary:        #06152B;
+  --color-navy-secondary:      #0B1F3A;
+
+  /* Neutral */
+  --color-silver-white:        #DCE2EA;
+  --color-bg-light:            #F4F7FB;
+  --color-text-primary:        #172033;
+  --color-text-secondary:      #64748B;
+
+  /* Semantic */
+  --color-blue-primary:        #2563EB;
+  --color-blue-accent:         #38BDF8;
+  --color-success:             #16A34A;
+  --color-warning:             #F59E0B;
+  --color-danger:              #DC2626;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   Base / Reset
+   ════════════════════════════════════════════════════════════════ */
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    background-color: #F4F7FB;
+    color: #172033;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .dark body {
+    background-color: #07111F;
+    color: #F1F5F9;
+  }
+
+  :focus-visible {
+    outline: 2px solid #F28C00;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+/* ════════════════════════════════════════════════════════════════
+   BALITECH Logo Animations
+   ════════════════════════════════════════════════════════════════ */
+
+/* Step 1 – entrance shimmer sweep across logo */
+@keyframes balitech-shimmer {
+  0%   { transform: translateX(-160%) skewX(-18deg); }
+  100% { transform: translateX(280%)  skewX(-18deg); }
+}
+
+/* Step 2 – swoosh silver light revolving gently */
+@keyframes balitech-swoosh-light {
+  0%   { transform: translateX(-200%); opacity: 0; }
+  20%  { opacity: 1; }
+  80%  { opacity: 1; }
+  100% { transform: translateX(500%);  opacity: 0; }
+}
+
+/* Step 3 – orange BALI highlight sweep */
+@keyframes balitech-orange-sheen {
+  0%   { transform: translateX(-300%); opacity: 0; }
+  15%  { opacity: 1; }
+  85%  { opacity: 1; }
+  100% { transform: translateX(600%);  opacity: 0; }
+}
+
+/* Collapsed sidebar — thin arc orbit */
+@keyframes balitech-swoosh-orbit {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Page & card fade-up entrance */
+@keyframes balitech-fade-up {
+  0%   { opacity: 0; transform: translateY(12px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Sidebar slide-in from left */
+@keyframes balitech-slide-in-left {
+  0%   { opacity: 0; transform: translateX(-16px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+/* Notification pop */
+@keyframes balitech-pop-in {
+  0%   { opacity: 0; transform: scale(0.88) translateY(8px); }
+  70%  { transform: scale(1.03) translateY(-1px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Soft pulse for active states */
+@keyframes balitech-pulse-orange {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(242, 140, 0, 0); }
+  50%       { box-shadow: 0 0 0 4px rgba(242, 140, 0, 0.2); }
+}
+
+/* Loading skeleton */
+@keyframes balitech-skeleton {
+  0%   { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+/* ════════════════════════════════════════════════════════════════
+   Animation Utility Classes
+   ════════════════════════════════════════════════════════════════ */
+.animate-balitech-shimmer {
+  animation: balitech-shimmer 5s ease-in-out infinite;
+  animation-delay: 1.1s;
+}
+
+.animate-balitech-swoosh-light {
+  animation: balitech-swoosh-light 5s ease-in-out infinite;
+  animation-delay: 0.3s;
+}
+
+.animate-balitech-orange-sheen {
+  animation: balitech-orange-sheen 5s ease-in-out infinite;
+  animation-delay: 0.7s;
+}
+
+.animate-balitech-orbit {
+  animation: balitech-swoosh-orbit 20s linear infinite;
+}
+
+.animate-fade-up {
+  animation: balitech-fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-slide-in-left {
+  animation: balitech-slide-in-left 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-pop-in {
+  animation: balitech-pop-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-pulse-orange {
+  animation: balitech-pulse-orange 2s ease-in-out infinite;
+}
+
+.animate-skeleton {
+  background: linear-gradient(
+    90deg,
+    #e2e8f0 25%,
+    #f1f5f9 50%,
+    #e2e8f0 75%
+  );
+  background-size: 800px 100%;
+  animation: balitech-skeleton 1.6s ease-in-out infinite;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   Stagger helpers for card grids
+   ════════════════════════════════════════════════════════════════ */
+.stagger-1 { animation-delay: 0.05s; }
+.stagger-2 { animation-delay: 0.10s; }
+.stagger-3 { animation-delay: 0.15s; }
+.stagger-4 { animation-delay: 0.20s; }
+.stagger-5 { animation-delay: 0.25s; }
+.stagger-6 { animation-delay: 0.30s; }
+
+/* ════════════════════════════════════════════════════════════════
+   Active nav item — orange left border accent
+   ════════════════════════════════════════════════════════════════ */
+.nav-active-orange {
+  position: relative;
+}
+.nav-active-orange::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 20%;
+  bottom: 20%;
+  width: 3px;
+  border-radius: 0 2px 2px 0;
+  background: #F28C00;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   Scrollbar — dark sidebar
+   ════════════════════════════════════════════════════════════════ */
+.sidebar-scroll::-webkit-scrollbar { width: 4px; }
+.sidebar-scroll::-webkit-scrollbar-track { background: transparent; }
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.12);
+  border-radius: 999px;
+}
+.sidebar-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(242,140,0,0.3);
+}
+
+/* ════════════════════════════════════════════════════════════════
+   Reduced-motion — disable all custom animations
+   ════════════════════════════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  .animate-balitech-shimmer,
+  .animate-balitech-swoosh-light,
+  .animate-balitech-orange-sheen,
+  .animate-balitech-orbit,
+  .animate-fade-up,
+  .animate-slide-in-left,
+  .animate-pop-in,
+  .animate-pulse-orange,
+  .animate-skeleton {
+    animation: none !important;
+    transition: none !important;
+  }
+}
